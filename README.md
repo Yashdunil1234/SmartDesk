@@ -1,16 +1,32 @@
+# SmartDesk – Ticket Management System
 
-# SmartDesk - Ticket Management System
+SmartDesk is a full-stack ticket management system built using **Spring Boot, React.js, and PostgreSQL**.
 
-SmartDesk is a full-stack ticket management system developed using Spring Boot, React.js, and PostgreSQL.
+It provides a centralized platform where employees can raise support tickets, administrators can manage tickets and users, and agents can handle tickets assigned to them.
 
-The application helps employees raise support tickets, administrators manage tickets and users, and agents handle tickets assigned to them.
+## Screenshots
+
+### Login Page
+![SmartDesk Login](docs/screenshots/login-page.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Admin Tickets
+![Admin Tickets](docs/screenshots/admin-tickets.png)
+
+### Agent Dashboard
+![Agent Dashboard](docs/screenshots/agent-dashboard.png)
+
+### Employee Dashboard
+![Employee Dashboard](docs/screenshots/employee-dashboard.png)
 
 ## Features
 
 ### Authentication and Authorization
-- User login with JWT authentication.
+- JWT-based user authentication.
 - Role-based access control.
-- Three roles: Admin, Agent, and Employee.
+- Three user roles: Admin, Agent, and Employee.
 - Protected APIs based on user roles.
 
 ### Employee
@@ -32,36 +48,25 @@ The application helps employees raise support tickets, administrators manage tic
 - View assigned tickets.
 - Search and filter assigned tickets.
 - View ticket details.
-- Update ticket status.
-- Update ticket priority.
+- Update ticket status and priority.
 
 ## Technologies Used
 
-### Backend
-- Java 21
-- Spring Boot
-- Spring Security
-- Spring Data JPA
-- Hibernate
-- JWT Authentication
-- Maven
-
-### Frontend
-- React.js
-- JavaScript
-- HTML
-- CSS
-- Axios
-- React Router
-
-### Database
-- PostgreSQL
+| Category | Technologies |
+|---|---|
+| Backend | Java 21, Spring Boot, Spring Security |
+| ORM | Spring Data JPA, Hibernate |
+| Authentication | JWT |
+| Frontend | React.js, JavaScript, HTML, CSS |
+| Frontend Libraries | Axios, React Router |
+| Database | PostgreSQL |
+| Build Tool | Maven |
+| Frontend Tool | Vite |
 
 ## Project Structure
 
 ```text
 smartdesk/
-│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
@@ -75,10 +80,18 @@ smartdesk/
 │       │   └── com/yash/smartdesk/
 │       └── resources/
 │
-├── .gitignore
+├── docs/
+│   └── screenshots/
+│       ├── admin-dashboard.png
+│       ├── admin-tickets.png
+│       ├── agent-dashboard.png
+│       ├── employee-dashboard.png
+│       └── login-page.png
+│
 ├── mvnw
 ├── mvnw.cmd
 ├── pom.xml
+├── .gitignore
 └── README.md
 ```
 
@@ -89,84 +102,76 @@ Install the following before running the project:
 - Java JDK 21
 - Node.js and npm
 - PostgreSQL
-- IntelliJ IDEA or another Java IDE
 - Git
+- IntelliJ IDEA or another suitable IDE
 
-## Backend Setup
+## Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-2. Navigate to the project directory:
-
-```bash
 cd smartdesk
 ```
 
-3. Create a PostgreSQL database:
+### 2. Create PostgreSQL Database
+
+Open PostgreSQL and execute:
 
 ```sql
 CREATE DATABASE smartdesk_db;
 ```
 
-4. Configure your database credentials in:
+### 3. Configure Environment Variables
 
-`src/main/resources/application.properties`
-
-Example configuration:
-
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/smartdesk_db
-spring.datasource.username=YOUR_DATABASE_USERNAME
-spring.datasource.password=YOUR_DATABASE_PASSWORD
-```
-
-Configure the JWT secret using the environment variable expected by the application:
+Configure the following environment variables before starting the backend:
 
 ```text
-JWT_SECRET=YOUR_SECURE_SECRET
+DB_URL=jdbc:postgresql://localhost:5432/smartdesk_db
+DB_USERNAME=YOUR_DATABASE_USERNAME
+DB_PASSWORD=YOUR_DATABASE_PASSWORD
+JWT_SECRET=YOUR_SECURE_JWT_SECRET
 ```
 
-5. Run the Spring Boot application:
+Use your own database credentials and a secure JWT secret. Never commit actual credentials to GitHub.
 
-Windows:
+### 4. Start the Backend
 
-```bash
-mvnw.cmd spring-boot:run
+From the root project directory, open a terminal and run:
+
+**Windows PowerShell:**
+
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
-The backend runs on:
+Backend URL:
 
 ```text
 http://localhost:8081
 ```
 
-## Frontend Setup
+### 5. Start the Frontend
 
-1. Open a new terminal.
-
-2. Navigate to the frontend directory:
+Open another terminal:
 
 ```bash
 cd frontend
 ```
 
-3. Install dependencies:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-4. Start the React application:
+Start the React development server:
 
 ```bash
 npm run dev
 ```
 
-The frontend runs on the Vite development URL, usually:
+Frontend URL:
 
 ```text
 http://localhost:5173
@@ -210,6 +215,5 @@ http://localhost:5173
 
 Information Technology Student
 
-GitHub: [Yashdunil1234](https://github.com/Yashdunil1234)
-
-LinkedIn: [Yash Ulekar](https://linkedin.com/in/yash-ulekar-4519a4371/)
+- GitHub: [Yash Ulekar](https://github.com/Yashdunil1234)
+- LinkedIn: [Yash Ulekar](https://linkedin.com/in/yash-ulekar-4519a4371/)
